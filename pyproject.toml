@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cerberus"
+version = "0.1.0"
+description = "Adversarially-hardened transaction risk engine (defensive research project)"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+# A1 narration layer. Not required: with no anthropic and no ANTHROPIC_API_KEY the
+# pipeline, dashboard export, API, and CI all run and use the deterministic template.
+llm = ["anthropic>=0.40"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
